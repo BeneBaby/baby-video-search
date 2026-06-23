@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>宝贝视频查询</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #f0f2f5;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  .container {
+    background: white;
+    border-radius: 24px;
+    padding: 32px 28px;
+    max-width: 440px;
+    width: 100%;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  }
+  h1 {
+    font-size: 22px;
+    text-align: center;
+    margin-bottom: 6px;
+    color: #222;
+  }
+  p.sub {
+    text-align: center;
+    color: #999;
+    font-size: 14px;
+    margin-bottom: 26px;
+  }
+  .input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .input-group input {
+    flex: 1;
+    padding: 14px 16px;
+    border: 1px solid #ddd;
+    border-radius: 36px;
+    font-size: 16px;
+    outline: none;
+    transition: 0.2s;
+  }
+  .input-group input:focus {
+    border-color: #1677ff;
+    box-shadow: 0 0 0 3px rgba(22,119,255,0.15);
+  }
+  .input-group button {
+    background: #1677ff;
+    color: white;
+    border: none;
+    border-radius: 36px;
+    padding: 0 34px;
+    font-size: 17px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+    white-space: nowrap;
+  }
+  .input-group button:active {
+    transform: scale(0.96);
+    background: #0958d9;
+  }
+  .result-card {
+    background: #f7f9fc;
+    border-radius: 18px;
+    padding: 20px;
+    display: none;
+    margin-top: 10px;
+    word-break: break-all;
+  }
+  .result-card a {
+    display: block;
+    background: #ffffff;
+    border: 1px solid #e6e8ec;
+    border-radius: 42px;
+    padding: 14px 20px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 600;
+    color: #1677ff;
+    text-decoration: none;
+    margin-top: 12px;
+    transition: 0.2s;
+  }
+  .result-card a:active {
+    background: #ebf2ff;
+  }
+  .error-msg {
+    color: #e54545;
+    text-align: center;
+    padding: 14px;
+    display: none;
+    font-size: 15px;
+  }
+  .footer {
+    text-align: center;
+    color: #bbb;
+    font-size: 12px;
+    margin-top: 24px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🎬 宝贝视频查询</h1>
+  <p class="sub">输入小朋友的姓名，获取专属视频</p>
+
+  <div class="input-group">
+    <input type="text" id="nameInput" placeholder="请输入姓名" autocomplete="off">
+    <button id="searchBtn">查询</button>
+  </div>
+
+  <div class="error-msg" id="errorMsg"></div>
+  <div class="result-card" id="resultCard">
+    <div id="childNameDisplay" style="font-weight:600; font-size:18px; margin-bottom:4px;"></div>
+    <div style="color:#666; font-size:13px;">点击下方按钮观看视频</div>
+    <a id="videoLink" href="#" target="_blank">▶ 播放视频</a>
+  </div>
+  <div class="footer">仅供内部查询使用</div>
+</div>
+
+<script>
+// ★★★ 从这里开始，把你的数据填进去 ★★★
+// 格式：{ name: "姓名", link: "视频链接" }，用逗号隔开
+const DATA = [
+  { name: "徐智健", link: "https://pan.baidu.com/s/1IgnOUmjpzXifVJmqzfgc4g?pwd=f9ym" },
+  { name: "王珺蕾", link: "https://pan.baidu.com/s/15FlitRn2Rv6ctkUycRo8GA?pwd=7jqr " },
+  { name: "陶馨儿", link: "https://pan.baidu.com/s/1A9WqUavAD91NV867AusMeQ?pwd=q43c" }
+];
+
+// 下面是查询逻辑，你不需要修改
+document.getElementById('searchBtn').addEventListener('click', function() {
+  const input = document.getElementById('nameInput').value.trim();
+  const errorEl = document.getElementById('errorMsg');
+  const card = document.getElementById('resultCard');
+  errorEl.style.display = 'none';
+  card.style.display = 'none';
+
+  if (!input) {
+    errorEl.textContent = '请输入小朋友的姓名';
+    errorEl.style.display = 'block';
+    return;
+  }
+
+  const result = DATA.find(item => item.name === input);
+  if (!result) {
+    errorEl.textContent = '没有找到「' + input + '」的视频，请检查姓名是否输入正确';
+    errorEl.style.display = 'block';
+    return;
+  }
+
+  document.getElementById('childNameDisplay').textContent = result.name;
+  document.getElementById('videoLink').href = result.link;
+  card.style.display = 'block';
+});
+
+// 按回车键也可以触发查询
+document.getElementById('nameInput').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') {
+    document.getElementById('searchBtn').click();
+  }
+});
+</script>
+</body>
+</html>
